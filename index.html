@@ -35,7 +35,13 @@ footer h2{font-size:24px}footer p{margin:4px 0 12px}
 #notes .hit svg{animation:pop .35s}
 .tune{margin:0 5px 12px;font:inherit;font-weight:800;color:var(--ink);background:#ffe14d;border:3px solid var(--ink);border-radius:18px;padding:6px 22px;min-height:48px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
 .tune:active{transform:translateY(5px);box-shadow:none}
-#tv{width:min(720px,calc(100vw - 24px));padding:14px;color:var(--ink);background:#ffb9dc;border:4px solid var(--ink);border-radius:26px;text-align:left}#tv::backdrop{background:#1b0f45d9}#tv>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px}#tv h2,#tv p{-webkit-text-stroke:0;font-size:24px}#tv p{font-size:15px;margin:8px 0 0}#tv .tune{margin:0 0 12px}#tv iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:14px;background:#000}
+#dock{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#ffb9dc;border-top:4px solid var(--ink)}
+#dock[hidden],#room[hidden],#dock [hidden]{display:none}
+#tvv{flex:0 1 356px;min-width:200px;height:200px}#tvv iframe{display:block;width:100%;height:100%;border:0;border-radius:14px;background:#000}#tvv:empty{display:none}
+#ctl{display:grid;gap:12px;justify-items:stretch;max-width:200px}#ctl p{margin:0;font-size:15px;line-height:1.25}#ctl .tune{margin:0;padding:6px 14px}
+#room{position:fixed;z-index:2;inset:0;background:#33207a}#room iframe{display:block;width:100%;height:100%;border:0}
+body.in{overflow:hidden}
+@media(max-height:480px) and (orientation:landscape){#dock{inset:0 0 0 auto;width:224px;flex-direction:column;border-top:0;border-left:4px solid var(--ink);padding:8px}#tvv{flex:none;width:200px}#dock.bar{width:130px}#ctl{gap:8px}#ctl p{display:none}}
 @keyframes rock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg) translateY(-6px)}}
 @keyframes pop{40%{transform:translateY(-12px) scale(1.18) rotate(14deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -49,7 +55,9 @@ footer h2{font-size:24px}footer p{margin:4px 0 12px}
 <footer><h2>Tap the stars to make a tune</h2><p>Each star has its own note.</p>
 <div id="notes"><button data-n="0" aria-label="Star 1"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#ff6fb5" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button data-n="1" aria-label="Star 2"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#ff9a3d" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button data-n="2" aria-label="Star 3"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#ffe14d" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button data-n="3" aria-label="Star 4"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#b9ec6a" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button data-n="4" aria-label="Star 5"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#4fe0d6" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button data-n="5" aria-label="Star 6"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#7cc8ff" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button data-n="6" aria-label="Star 7"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#b48cff" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button data-n="7" aria-label="Star 8"><svg viewBox="-1 0 62 60" aria-hidden="true"><path d="M30 4l8 17 18 2-13 13 3 18-16-9-16 9 3-18L4 23l18-2Z" fill="#ff8ccb" stroke="#2a1748" stroke-width="3.5" stroke-linejoin="round"/></svg></button></div>
 <button class="tune">Play Twinkle Twinkle</button><button class="tune" id="song">Play “Count on Me”</button>
-<dialog id="tv" aria-labelledby="tvt"><div><h2 id="tvt">Count on Me</h2><button class="tune" id="tvx">Close</button></div><div id="tvv"></div><p>Bruno Mars, played by YouTube. Adverts may show.</p></dialog></footer>
+</footer>
+<div id="room" hidden></div>
+<section id="dock" aria-label="Song player" hidden><div id="tvv"></div><div id="ctl"><p id="cap"><b>Count on Me</b><br>Bruno Mars, on YouTube</p><button class="tune" id="home" hidden>All games</button><button class="tune" id="tvx">Stop song</button></div></section>
 <script>
 const F=[261.63,293.66,329.63,349.23,392,440,493.88,523.25],B=[...document.querySelectorAll('#notes button')],T=[document.querySelector('.tune')],L=T.map(b=>b.textContent);
 const S=[[...'0044554-3322110-4433221-4433221-0044554-3322110'].map(c=>[c,c=='-'?380:400])];
@@ -61,8 +69,18 @@ B.forEach((b,i)=>b.onclick=()=>{stop();note(i)});
 function stop(){run++;T.forEach((b,i)=>b.textContent=L[i])}
 T.forEach((b,i)=>b.onclick=async()=>{const on=b.textContent=='Stop';stop();if(on)return;const id=run;b.textContent='Stop';
   for(const [c,ms] of S[i]){if(c!='-')note(+c);await new Promise(r=>setTimeout(r,ms));if(id!=run)return}stop()});
-// YouTube's own player, loaded only when the song is tapped and removed when it closes.
-const $=i=>document.getElementById(i),YT='https://www.youtube-nocookie.com';
-$('song').onclick=()=>{stop();const f=document.createElement('iframe');f.title='Count on Me on YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=YT+'/embed/6k8cpUkKK4c?autoplay=1&playsinline=1&rel=0';$('tvv').replaceChildren(f);$('tv').showModal()};
-$('tvx').onclick=()=>$('tv').close();$('tv').onclick=e=>{if(e.target==$('tv'))$('tv').close()};$('tv').onclose=()=>$('tvv').replaceChildren();
+// The song plays in YouTube's own player, docked below the page, and repeats until it is stopped.
+// While it plays, a game opens above it in the same page, because leaving the page would stop the song.
+const $=i=>document.getElementById(i),VID='6k8cpUkKK4c',dock=$('dock'),room=$('room'),SB=$('song'),SL=SB.textContent;
+const frame=(src,title)=>{const f=document.createElement('iframe');f.title=title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=src;return f};
+const singing=()=>!!$('tvv').firstChild,inGame=()=>!room.hidden;
+function fit(){const on=singing(),g=inGame();dock.hidden=!on&&!g;dock.classList.toggle('bar',!on);$('cap').hidden=!on||g;$('tvx').hidden=!on;$('home').hidden=!g;SB.textContent=on?'Stop the song':SL;document.body.classList.toggle('in',g);
+  const r=dock.hidden?{width:0,height:0}:dock.getBoundingClientRect(),side=r.width&&r.width<innerWidth-1;
+  room.style.bottom=(side?0:r.height)+'px';room.style.right=(side?r.width:0)+'px';document.body.style.paddingBottom=(side?0:r.height)+'px';document.body.style.paddingRight=(side?r.width:0)+'px'}
+function song(on){if(on){stop();$('tvv').replaceChildren(frame('https://www.youtube-nocookie.com/embed/'+VID+'?autoplay=1&playsinline=1&rel=0&loop=1&playlist='+VID+'&enablejsapi=1&origin='+encodeURIComponent(location.origin),'Count on Me on YouTube'))}else $('tvv').replaceChildren();fit()}
+SB.onclick=()=>song(!singing());$('tvx').onclick=()=>song(false);
+function shut(){room.hidden=true;room.replaceChildren();fit()}
+document.querySelectorAll('.game').forEach(a=>a.addEventListener('click',e=>{if(!singing()||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();stop();room.replaceChildren(frame(a.href,a.querySelector('h2').textContent));room.hidden=false;history.pushState({game:1},'');fit();room.firstChild.focus()}));
+$('home').onclick=()=>{shut();if(history.state&&history.state.game)history.back()};
+addEventListener('popstate',()=>{if(inGame())shut()});addEventListener('resize',fit);
 </script></body></html>
